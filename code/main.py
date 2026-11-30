@@ -451,16 +451,22 @@ if page == "1. 탐구 주제":
 # PAGE 2. 데이터 보기
 # ==================================================
 
+
+# ==================================================
+# PAGE 2. 데이터 보기
+# ==================================================
+
 elif page == "2. 데이터 보기":
 
     st.title("📊 데이터 보기")
 
     st.write(
-        "분석에 사용한 두 가지 데이터의 연도별 변화를 확인하고, "
-        "분석에 앞서 어떤 기준으로 데이터를 전처리했는지 살펴본다."
+        "산업용 로봇 내수 규모와 산업재해자 수의 연도별 변화를 확인하고, "
+        "두 변수 사이의 관계를 산점도로 살펴본다."
     )
 
-    st.markdown("## 연도별 데이터 변화")
+    # 1. 연도별 그래프 2개를 나란히 배치
+    st.markdown("## 1. 연도별 데이터 변화")
 
     col1, col2 = st.columns(2)
 
@@ -477,11 +483,14 @@ elif page == "2. 데이터 보기":
         fig_robot.update_layout(
             title="연도별 산업용 로봇 내수 규모",
             xaxis_title="연도",
-            yaxis_title="내수 규모 (십억원)",
+            yaxis_title="로봇 내수 (십억원)",
             height=400
         )
 
-        st.plotly_chart(fig_robot, use_container_width=True)
+        st.plotly_chart(
+            fig_robot,
+            use_container_width=True
+        )
 
     with col2:
         fig_accident = go.Figure()
@@ -500,13 +509,62 @@ elif page == "2. 데이터 보기":
             height=400
         )
 
-        st.plotly_chart(fig_accident, use_container_width=True)
+        st.plotly_chart(
+            fig_accident,
+            use_container_width=True
+        )
 
-    st.markdown("## 전처리 기준")
+    # 2. 핵심 산점도
+    st.markdown("---")
+    st.markdown("## 2. 로봇 내수에 따른 산업재해자 수")
 
     st.write(
-        "두 데이터의 분석 가능 연도가 서로 다르기 때문에 "
-        "공통으로 비교할 수 있는 연도만 남겼다."
+        "로봇 내수 규모를 X축, 산업재해자 수를 Y축으로 설정하여 "
+        "두 변수 사이의 관계를 확인한다. 각 점은 하나의 연도를 의미한다."
+    )
+
+    fig_scatter = go.Figure()
+
+    fig_scatter.add_trace(go.Scatter(
+        x=data["로봇내수"],
+        y=data["산업재해자수"],
+        mode="markers",
+        name="실제 데이터",
+        text=data["연도"],
+        marker=dict(size=10),
+        hovertemplate=
+        "연도: %{text}<br>"
+        "로봇 내수: %{x:,.2f}<br>"
+        "산업재해자 수: %{y:,.0f}명"
+        "<extra></extra>"
+    ))
+
+    fig_scatter.update_layout(
+        title="로봇 내수와 산업재해자 수의 관계",
+        xaxis_title="산업용 로봇 내수 규모 (십억원)",
+        yaxis_title="산업재해자 수 (명)",
+        height=550,
+        hovermode="closest"
+    )
+
+    st.plotly_chart(
+        fig_scatter,
+        use_container_width=True
+    )
+
+    st.info(
+        "산점도에서 점들이 오른쪽으로 갈수록 위로 분포한다면 "
+        "양의 관계, 아래로 분포한다면 음의 관계가 나타날 가능성이 있다. "
+        "정확한 관계는 이후 회귀분석에서 확인한다."
+    )
+
+    # 3. 전처리 기준
+    st.markdown("---")
+    st.markdown("## 3. 데이터 전처리 기준")
+
+    st.write(
+        "두 데이터의 수집 기간이 서로 다르기 때문에 "
+        "공통으로 비교할 수 있는 연도를 기준으로 전처리했다."
     )
 
     preprocessing = pd.DataFrame({
@@ -536,9 +594,14 @@ elif page == "2. 데이터 보기":
         hide_index=True
     )
 
-    st.markdown("## 최종 분석 데이터")
+    # 4. 최종 분석 데이터
+    st.markdown("---")
+    st.markdown("## 4. 최종 분석 데이터")
 
-    st.metric("분석에 사용한 연도 수", f"{len(data)}년")
+    st.metric(
+        "분석에 사용한 데이터 수",
+        f"{len(data)}개 연도"
+    )
 
     st.dataframe(
         data.rename(columns={
@@ -551,9 +614,8 @@ elif page == "2. 데이터 보기":
     )
 
     st.caption(
-        "※ 실제 엑셀 자료에서 두 변수의 값이 모두 존재하는 연도만 분석에 포함했다."
+        "※ 두 변수의 데이터가 모두 존재하는 연도만 최종 분석에 사용했다."
     )
-
 
 # ==================================================
 # PAGE 3. 기준선 설정
