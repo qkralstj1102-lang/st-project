@@ -515,6 +515,70 @@ elif page == "2. 데이터 보기":
         )
 
     # 2. 핵심 산점도
+    
+# ==================================================
+# PAGE 2. 데이터 보기
+# ==================================================
+
+elif page == "2. 데이터 보기":
+
+    st.title("📊 데이터 보기")
+
+    st.write(
+        "산업용 로봇 내수 규모와 산업재해자 수의 연도별 변화를 확인하고, "
+        "두 변수 사이의 관계를 산점도로 살펴본다."
+    )
+
+    # 1. 연도별 그래프 2개를 나란히 배치
+    st.markdown("## 1. 연도별 데이터 변화")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        fig_robot = go.Figure()
+
+        fig_robot.add_trace(go.Scatter(
+            x=data["연도"],
+            y=data["로봇내수"],
+            mode="lines+markers",
+            name="로봇 내수"
+        ))
+
+        fig_robot.update_layout(
+            title="연도별 산업용 로봇 내수 규모",
+            xaxis_title="연도",
+            yaxis_title="로봇 내수 (십억원)",
+            height=400
+        )
+
+        st.plotly_chart(
+            fig_robot,
+            use_container_width=True
+        )
+
+    with col2:
+        fig_accident = go.Figure()
+
+        fig_accident.add_trace(go.Scatter(
+            x=data["연도"],
+            y=data["산업재해자수"],
+            mode="lines+markers",
+            name="산업재해자 수"
+        ))
+
+        fig_accident.update_layout(
+            title="연도별 산업재해자 수",
+            xaxis_title="연도",
+            yaxis_title="산업재해자 수 (명)",
+            height=400
+        )
+
+        st.plotly_chart(
+            fig_accident,
+            use_container_width=True
+        )
+
+    # 2. 핵심 산점도
     st.markdown("---")
     st.markdown("## 2. 로봇 내수에 따른 산업재해자 수")
 
@@ -556,6 +620,65 @@ elif page == "2. 데이터 보기":
         "산점도에서 점들이 오른쪽으로 갈수록 위로 분포한다면 "
         "양의 관계, 아래로 분포한다면 음의 관계가 나타날 가능성이 있다. "
         "정확한 관계는 이후 회귀분석에서 확인한다."
+    )
+
+    # 3. 전처리 기준
+    st.markdown("---")
+    st.markdown("## 3. 데이터 전처리 기준")
+
+    st.write(
+        "두 데이터의 수집 기간이 서로 다르기 때문에 "
+        "공통으로 비교할 수 있는 연도를 기준으로 전처리했다."
+    )
+
+    preprocessing = pd.DataFrame({
+        "구분": [
+            "1977~1989년",
+            "1990~2003년",
+            "2004~2024년",
+            "2025년"
+        ],
+        "데이터 상태": [
+            "로봇 내수 데이터 결측",
+            "로봇 내수 데이터는 있으나 산업재해자 수 데이터 없음",
+            "두 데이터 모두 존재",
+            "로봇 내수 데이터 결측"
+        ],
+        "처리 방법": [
+            "분석에서 제외",
+            "분석에서 제외",
+            "최종 분석에 사용",
+            "분석에서 제외"
+        ]
+    })
+
+    st.dataframe(
+        preprocessing,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # 4. 최종 분석 데이터
+    st.markdown("---")
+    st.markdown("## 4. 최종 분석 데이터")
+
+    st.metric(
+        "분석에 사용한 데이터 수",
+        f"{len(data)}개 연도"
+    )
+
+    st.dataframe(
+        data.rename(columns={
+            "연도": "연도",
+            "로봇내수": "로봇 내수 (십억원)",
+            "산업재해자수": "산업재해자 수 (명)"
+        }),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "※ 두 변수의 데이터가 모두 존재하는 연도만 최종 분석에 사용했다."
     )
 
     # 3. 전처리 기준
