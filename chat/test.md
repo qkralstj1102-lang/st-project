@@ -260,6 +260,1116 @@ B열: 산업재해자 수 총합(명) (연도별 30개 전체 업종 재해자�
 깃허브(GitHub)와 스트림릿(Streamlit)으로 바로 배포해서 발표에 쓸 수 있도록 전체 코드(app.py, requirements.txt)와 실제 회귀분석 결과를 정리해 드립니다.
 
 실제 두 데이터(2004~2024년, 2025년 내수는 결측치라 자동 제외)로 선형 회귀분석을 미리 돌려본 결과, 대조적인 결과가 뚜렷하게 나옵니다.
+20716 박민서
+우리가 정보 수행으로 스트리밋 앱을 만들어야해 근데 우리 주제가 상업용 로봇의 도입은 산업재해자수를 줄일수있을까? 거든 근데 우리가 공공데이터 포털에서 년ㄷ고별 로봇에 도입된 투자금과 년도별 산업 재해자수의 데이터를 다운받아서 엑셀 의 형태로 가지고 있어 깃허브와 스트리밋을 이용해서 회귀의 그래프를 산출해야하는데 어떻게 해야하는지 알려줘
+좋아. 너희 주제는 스트리밋(Streamlit)과 회귀분석을 활용하기에 적절해. 특히 연도별 로봇 도입 투자금과 연도별 산업재해자 수 사이에 어떤 관계가 있는지 그래프로 보여주면 돼.
+
+내가 추천하는 방식은 다음과 같아.
+
+1. 우리가 만들 앱의 전체 구조
+최종적으로 만들 앱은 다음과 같은 형태야.
+
+산업용 로봇 도입과 산업재해의 관계 분석
+Streamlit 데이터 분석 앱 예시
+
+로봇 도입 투자금
+
+연도별
+공공데이터
+산업재해자 수
+
+연도별
+공공데이터
+연도 기준으로 두 데이터 결합
+
+선형 회귀분석
+
+로봇 투자금과 산업재해자 수의 관계 분석
+
+최종 결과
+산점도 + 회귀직선 + 분석 결과
+
+앱에서 핵심적으로 보여줄 것은 다음 세 가지야.
+
+연도별 로봇 도입 투자금 변화 그래프
+
+연도별 산업재해자 수 변화 그래프
+
+로봇 투자금과 산업재해자 수의 관계를 나타내는 회귀분석 그래프
+
+특히 3번이 너희 수행평가의 핵심이야.
+
+2. 엑셀 데이터를 준비하기
+가장 먼저 해야 할 일은 두 엑셀 파일의 데이터를 정리하는 거야.
+
+예를 들어 다음과 같은 형태라고 가정해 보자.
+
+① 로봇 도입 투자금 데이터
+
+연도
+
+투자금
+
+2018
+
+100
+
+2019
+
+120
+
+2020
+
+150
+
+2021
+
+180
+
+2022
+
+220
+
+② 산업재해자 수 데이터
+
+연도
+
+산업재해자 수
+
+2018
+
+102000
+
+2019
+
+109000
+
+2020
+
+108000
+
+2021
+
+122000
+
+2022
+
+130000
+
+※ 위 숫자는 구조를 설명하기 위한 가상 데이터야.
+
+중요한 점은 두 데이터에 공통으로 들어가는 '연도'가 있어야 한다는 거야.
+
+두 데이터를 연도 기준으로 합치면 다음과 같이 돼.
+
+연도
+
+투자금
+
+산업재해자 수
+
+2018
+
+100
+
+102000
+
+2019
+
+120
+
+109000
+
+2020
+
+150
+
+108000
+
+2021
+
+180
+
+122000
+
+2022
+
+220
+
+130000
+
+이렇게 하나의 표로 만드는 것이 회귀분석의 첫 번째 단계야.
+
+3. GitHub에 엑셀 파일 올리기
+What Is GitHub? Ultimate Guide on How to Use GitHub in 2025
+GitHub에 접속해서 새로운 Repository를 만들어.
+
+Repository 이름을 robot-accident-analysis 정도로 설정해.
+
+Add file → Upload files를 눌러.
+
+가지고 있는 로봇 투자금 엑셀 파일과 산업재해자 수 엑셀 파일을 올려.
+
+Commit changes를 눌러 저장해.
+
+파일 이름은 다음처럼 간단하게 바꾸는 것을 추천해.
+
+robot_investment.xlsx
+
+industrial_accidents.xlsx
+
+이제 Streamlit에서 GitHub에 저장된 파일을 불러올 수 있어.
+
+4. Streamlit에서 회귀분석하기
+이제 가장 중요한 부분이야.
+
+회귀분석은 scikit-learn이라는 파이썬 라이브러리를 사용하면 돼.
+
+우리가 사용할 방식은 단순 선형 회귀분석이야.
+
+독립변수(X): 연도별 로봇 도입 투자금
+
+종속변수(Y): 연도별 산업재해자 수
+
+회귀분석을 실행하면 다음과 같은 결과를 얻을 수 있어.
+
+Linear Regression and Applications in Business | by Sarrama Kamal | Medium
+그래프에서 확인할 수 있는 것은 다음과 같아.
+
+오른쪽 위로 올라가는 직선: 투자금이 증가할수록 재해자 수도 증가하는 경향
+
+오른쪽 아래로 내려가는 직선: 투자금이 증가할수록 재해자 수가 감소하는 경향
+
+점들이 직선 주변에 모여 있는 정도: 선형 관계가 얼마나 잘 나타나는지
+
+또한 결정계수(R²)를 확인할 수 있어. R²는 회귀모델이 데이터의 변동을 어느 정도 설명하는지 나타내는 지표야. 
+
+scikit-learn 1.9.1 documentation
++1
+
+5. 실제 앱에 필요한 코드
+일단 두 엑셀 파일의 열 이름이 다음과 같다고 가정한 기본 코드야.
+
+로봇 파일: 연도, 투자금
+
+산업재해 파일: 연도, 산업재해자수
+
+GitHub Repository에 엑셀 파일을 올렸다면 아래 코드를 사용할 수 있어.
+
+
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from sklearn.linear_model import LinearRegression
+
+st.set_page_config(page_title="산업용 로봇과 산업재해 분석",
+                   layout="wide")
+
+st.title("산업용 로봇 도입과 산업재해의 관계")
+st.write("로봇 도입 투자금과 산업재해자 수의 관계를 분석합니다.")
+
+# GitHub 엑셀 파일 주소
+ROBOT_URL = "https://raw.githubusercontent.com/깃허브아이디/저장소이름/main/robot_investment.xlsx"
+ACCIDENT_URL = "https://raw.githubusercontent.com/깃허브아이디/저장소이름/main/industrial_accidents.xlsx"
+
+@st.cache_data
+def load_data():
+    robot = pd.read_excel(ROBOT_URL)
+    accident = pd.read_excel(ACCIDENT_URL)
+
+    # 연도를 기준으로 데이터 합치기
+    data = pd.merge(robot, accident, on="연도")
+
+    # 숫자로 변환
+    data["투자금"] = pd.to_numeric(data["투자금"], errors="coerce")
+    data["산업재해자수"] = pd.to_numeric(
+        data["산업재해자수"], errors="coerce"
+    )
+
+    data = data.dropna()
+    data = data.sort_values("연도")
+
+    return data
+
+
+위 코드는 기본적인 완성 형태야. 실제 파일의 열 이름과 GitHub 주소에 맞게 수정해야 해.
+
+requirements.txt
+
+
+streamlit
+pandas
+openpyxl
+plotly
+scikit-learn
+이 파일도 GitHub Repository에 main.py와 함께 올리면 돼.
+
+6. Streamlit Cloud에 앱 배포하기
+코드를 작성하고 GitHub에 올렸다면 이제 앱을 실행하면 돼.
+
+43  Deploying to Streamlit Community Cloud – HSMA - Web Apps with Streamlit
+Streamlit Community Cloud에 접속해.
+
+GitHub 계정으로 로그인해.
+
+Create app을 눌러.
+
+방금 만든 Repository를 선택해.
+
+Main file path에 main.py를 입력해.
+
+Deploy를 누르면 완성이야.
+
+Streamlit 공식 문서에서도 GitHub 저장소와 requirements.txt를 이용한 배포 방식을 안내하고 있어. 
+
+Streamlit Docs
++1
+
+7. 수행평가에서 꼭 신경 써야 할 부분
+여기서 한 가지 중요한 점이 있어.
+
+너희가 알아보려는 것은 단순히 두 데이터가 함께 증가하거나 감소하는지가 아니라, 산업용 로봇 도입이 산업재해 감소에 어떤 영향을 줄 수 있는가잖아.
+
+그런데 회귀분석 결과만으로 인과관계를 증명할 수는 없어.
+
+예를 들어 로봇 투자금이 증가했는데 산업재해자 수도 증가했다면 다음과 같은 가능성이 있어.
+
+산업 규모가 커지면서 로봇 투자금과 산업재해자 수가 모두 증가했을 가능성
+
+로봇이 위험한 작업을 대체하더라도 다른 작업에서 사고가 발생했을 가능성
+
+로봇 도입 효과가 실제 산업재해 통계에 반영되기까지 시간이 걸릴 가능성
+
+따라서 추가로 고려하면 좋은 것이 있어.
+
+로봇 투자금과 산업재해자 수의 연도별 관계뿐만 아니라, 로봇 투자금의 전년도 값과 다음 연도의 산업재해자 수도 비교해 보는 것이야.
+
+이렇게 하면 로봇 도입 효과가 시간이 지난 후 나타나는지도 탐색할 수 있어.
+
+8. 이제 실제 데이터를 이용해 만들자!
+여기서부터는 내가 너희가 가지고 있는 실제 엑셀 파일에 맞춰 코드를 작성해 주는 게 가장 좋아.
+
+두 개의 엑셀 파일을 이 채팅에 첨부해 줘.
+
+① 연도별 로봇 도입 투자금 엑셀
+
+② 연도별 산업재해자 수 엑셀
+
+파일을 받으면 다음 작업을 해줄게.
+
+엑셀 파일의 실제 열 이름과 데이터 구조 확인
+
+두 데이터를 연도별로 자동 결합
+
+실제 데이터에 맞는 회귀분석 수행
+
+산점도와 회귀직선 제작
+
+결정계수와 회귀계수 분석
+
+GitHub에 그대로 올릴 수 있는 main.py 전체 코드와 requirements.txt 작성
+
+특히 너희 수행평가에서는 실제 데이터에 맞춰 그래프를 만들어야 하므로, 지금은 예시 코드보다 실제 엑셀 파일을 기준으로 앱을 완성하는 것이 가장 중요해.
+
+ModuleNotFoundError: This app has encountered an error. The original error message is redacted to prevent data leaks. Full error details have been recorded in the logs (if you're on Streamlit Cloud, click on 'Manage app' in the lower right of your app).
+Traceback:
+File "/mount/src/st-project/code/main.py", line 6, in <module>     import koreanize_matplotlib  # 한글 폰트 자동 설정     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/adminuser/venv/lib/python3.14/site-packages/koreanize_matplotlib/__init__.py", line 1, in <module>     from koreanize_matplotlib.koreanize_matplotlib import koreanize, get_font_path, get_font_ttf_path
+File "/home/adminuser/venv/lib/python3.14/site-packages/koreanize_matplotlib/koreanize_matplotlib.py", line 5, in <module>     from distutils.version import LooseVersion
+
+오류 원인은 koreanize_matplotlib 라이브러리야.
+
+현재 Streamlit Cloud에서 Python 3.14를 사용하고 있는데, koreanize_matplotlib이 내부적으로 사용하는 distutils 모듈이 Python 3.12부터 제거되어 발생한 오류야.
+
+가장 간단한 해결 방법은 koreanize_matplotlib을 사용하지 않는 것이야.
+
+1. main.py 수정
+코드 맨 위에 있는 다음 부분을 삭제해 줘.
+
+import koreanize_matplotlib
+
+그리고 다른 코드에 matplotlib을 사용하고 있다면 한글 폰트를 설정해 줘.
+
+import matplotlib.pyplot as plt
+
+plt.rcParams["font.family"] = "NanumGothic"
+plt.rcParams["axes.unicode_minus"] = False
+
+단, Streamlit Cloud에 나눔고딕 폰트가 없을 수 있으므로 이 방법만으로 한글 표시가 보장되지는 않아. Plotly 그래프를 사용한다면 Plotly의 글꼴 설정도 별도로 해야 해.
+
+2. requirements.txt 수정
+기존 requirements.txt에서 다음 항목을 삭제해 줘.
+
+koreanize_matplotlib
+나머지 라이브러리는 그대로 유지하면 돼.
+
+3. 다시 배포하기
+GitHub에서 main.py 수정
+
+requirements.txt 수정
+
+Commit changes
+
+Streamlit Cloud에서 앱 재실행
+
+한 가지 더!
+
+지금 너희 앱은 회귀분석 그래프를 만드는 것이 목적이니까, 가능하면 matplotlib 대신 plotly를 사용하는 것을 추천해. Plotly는 한글 제목, 축 이름, 마우스 올렸을 때 데이터 확인 등의 기능을 지원해.
+
+현재 사용 중인 main.py 전체 코드를 보내주면 기존 기능은 그대로 유지하면서 오류가 발생하지 않도록 처음부터 끝까지 수정해 줄게.
+
+FileNotFoundError: This app has encountered an error. The original error message is redacted to prevent data leaks. Full error details have been recorded in the logs (if you're on Streamlit Cloud, click on 'Manage app' in the lower right of your app).
+Traceback:
+File "/mount/src/st-project/code/main.py", line 39, in <module>     df_all, df = load_data()                  ~~~~~~~~~^^
+File "/mount/src/st-project/code/main.py", line 16, in load_data     df_robot = pd.read_excel("1_로봇_연도별_내수_2004_2025.xlsx")                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/home/adminuser/venv/lib/python3.14/site-packages/pandas/io/excel/_base.py", line 513, in read_excel     io = ExcelFile(         io,     ...<2 lines>...         engine_kwargs=engine_kwargs,     )
+File "/home/adminuser/venv/lib/python3.14/site-packages/pandas/io/excel/_base.py", line 1679, in __init__     ext = inspect_excel_format(         content_or_path=path_or_buffer, storage_options=storage_options     )
+File "/home/adminuser/venv/lib/python3.14/site-packages/pandas/io/excel/_base.py", line 1511, in inspect_excel_format     with get_handle(          ~~~~~~~~~~^         content_or_path, "rb", storage_options=storage_options, is_text=False         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^     ) as handle:     ^
+File "/home/adminuser/venv/lib/python3.14/site-packages/pandas/io/common.py", line 954, in get_handle     handle = open(handle, ioargs.mode)
+
+…
+이번 오류는 엑셀 파일을 찾지 못해서 발생한 오류야.
+
+현재 코드에서는 다음과 같이 작성되어 있어.
+
+df_robot = pd.read_excel("1_로봇_연도별_내수_2004_2025.xlsx")
+
+그런데 Streamlit Cloud에서 실행할 때 해당 파일이 지정된 위치에 없다는 뜻이야.
+
+1. 가장 먼저 확인할 것
+현재 오류 경로를 보면 다음과 같아.
+
+/mount/src/st-project/code/main.py
+즉, GitHub 저장소 안에서 main.py가 code 폴더에 들어 있어.
+
+만약 엑셀 파일이 GitHub 저장소의 최상위 폴더에 있다면 파일 경로를 다음처럼 수정해야 해.
+
+df_robot = pd.read_excel("../1_로봇_연도별_내수_2004_2025.xlsx")
+
+반대로 엑셀 파일도 code 폴더 안에 있다면 기존 코드가 맞아.
+
+2. 추천하는 GitHub 폴더 구조
+나는 다음과 같이 정리하는 것을 추천해.
+
+st-project
+
+code
+
+main.py
+
+1_로봇_연도별_내수_2004_2025.xlsx
+
+requirements.txt
+
+이 구조라면 main.py에서 다음과 같이 작성하면 돼.
+
+df_robot = pd.read_excel("../1_로봇_연도별_내수_2004_2025.xlsx")
+
+3. 더 확실한 해결 방법
+파일 경로를 자동으로 확인하도록 코드를 작성할 수도 있어.
+
+from pathlib import Path
+import pandas as pd
+
+BASE_DIR = Path(__file__).resolve().parent
+
+robot_path = BASE_DIR.parent / "1_로봇_연도별_내수_2004_2025.xlsx"
+
+df_robot = pd.read_excel(robot_path)
+
+이 방법은 현재 main.py가 있는 폴더를 기준으로 엑셀 파일을 찾기 때문에 경로 관리가 편해.
+
+4. 나에게 두 가지만 알려줘!
+정확하게 고쳐주려면 다음을 확인해야 해.
+
+① GitHub에서 엑셀 파일은 어디에 있어?
+
+code 폴더 안
+
+code 폴더 밖 (저장소 최상위)
+
+② 산업재해자 수 엑셀 파일도 GitHub에 올려놓았어?
+
+가능하면 GitHub 저장소의 파일 목록이 보이도록 스크린샷도 보내줘.
+
+그러면 너희가 기존에 만든 회귀분석 기능을 유지하면서 파일 경로까지 정확하게 수정해 줄게.
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+from scipy import stats
+import matplotlib.pyplot as plt
+
+# 페이지 기본 설정
+st.set_page_config(page_title="산업용 로봇 도입과 산업재해 회귀분석", layout="wide")
+
+st.title("🤖 산업용 로봇(일반기계 내수) 도입이 산업재해를 줄일 수 있을까?")
+st.markdown("2004년~2024년 데이터를 바탕으로 **일반기계산업 내수 규모(X)**와 **산업재해자 수(Y)** 간의 선형 회귀분석을 수행합니다.")
+
+# 1. 데이터 불러오기
+@st.cache_data
+def load_data():
+    df_robot = pd.read_excel("1_로봇_연도별_내수_2004_2025.xlsx")
+    df_acc = pd.read_excel("2_산업중분류별_재해자수_전처리_2004_2025.xlsx")
+    df_acc = df_acc[df_acc["대업종"] != "합계"].copy()
+
+    years = list(range(2004, 2026))
+    total_acc = [df_acc[f"{y}년 재해자수"].sum() for y in years]
+    mfg_acc = [df_acc[df_acc["대업종"] == "제조업"][f"{y}년 재해자수"].sum() for y in years]
+    mach_acc = [
+        df_acc[df_acc["구분"] == "기계기구·금속·비금속광물제품제조업"][f"{y}년 재해자수"].values[0]
+        for y in years
+    ]
+
+    merged = pd.DataFrame({
+        "연도": years,
+        "일반기계_내수(십억원)": df_robot["내수(십억원)"].values,
+        "전체_산업_재해자수(명)": total_acc,
+        "제조업_전체_재해자수(명)": mfg_acc,
+        "기계·금속제조업_재해자수(명)": mach_acc,
+    })
+    # 2025년 내수 결측치(NaN) 제거 -> 2004~2024년 분석
+    merged_clean = merged.dropna().copy()
+    return merged, merged_clean
+
+df_all, df = load_data()
+
+# 2. 사이드바 옵션 선택
+st.sidebar.header("⚙️ 분석 옵션 설정")
+target_col = st.sidebar.selectbox(
+    "비교할 재해자 수(Y축) 선택:",
+    [
+        "기계·금속제조업_재해자수(명)",
+        "제조업_전체_재해자수(명)",
+        "전체_산업_재해자수(명)",
+    ],
+    index=0
+)
+
+year_range = st.sidebar.slider("분석 연도 범위 선택:", 2004, 2024, (2004, 2024))
+df_filtered = df[(df["연도"] >= year_range[0]) & (df["연도"] <= year_range[1])]
+
+# 3. 선형 회귀분석 계산
+x = df_filtered["일반기계_내수(십억원)"].values
+y = df_filtered[target_col].values
+
+slope, intercept, r_val, p_val, std_err = stats.linregress(x, y)
+r_squared = r_val ** 2
+y_pred = slope * x + intercept
+
+# 4. 핵심 통계 지표 출력
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("회귀 기울기 (Slope)", f"{slope:.4f}")
+col2.metric("상관계수 (R)", f"{r_val:.4f}")
+col3.metric("결정계수 (R²)", f"{r_squared:.4f}")
+col4.metric("유의확률 (p-value)", f"{p_val:.4f}")
+
+# 5. 회귀분석 그래프 및 시계열 그래프 그리기
+left_col, right_col = st.columns(2)
+
+with left_col:
+    st.subheader(f"📈 선형 회귀분석: 내수 vs {target_col}")
+    fig1, ax1 = plt.subplots(figsize=(7, 5))
+    ax1.scatter(x, y, color="#1F4E78", s=60, alpha=0.85, label="실제 데이터 (연도별)")
+    
+    # 회귀선 정렬 후 그리기
+    sort_idx = np.argsort(x)
+    ax1.plot(x[sort_idx], y_pred[sort_idx], color="#D9534F", linewidth=2.2,
+             label=f"회귀선: y = {slope:.4f}x + {intercept:.1f}")
+
+    # 시작연도와 끝연도 텍스트 표시
+    for idx in [0, len(df_filtered) - 1]:
+        ax1.annotate(
+            f"{int(df_filtered.iloc[idx]['연도'])}년",
+            (x[idx], y[idx]),
+            textcoords="offset points",
+            xytext=(0, 8),
+            ha="center",
+            fontsize=9,
+            fontweight="bold"
+        )
+
+    ax1.set_xlabel("일반기계산업 내수 (십억원)")
+    ax1.set_ylabel(target_col)
+    ax1.set_title(f"R = {r_val:.3f}, R² = {r_squared:.3f}, p = {p_val:.4f}")
+    ax1.grid(True, linestyle="--", alpha=0.4)
+    ax1.legend()
+    st.pyplot(fig1)
+
+with right_col:
+    st.subheader("📊 연도별 추이 비교 (이중축 그래프)")
+    fig2, ax2 = plt.subplots(figsize=(7, 5))
+    ax2_twin = ax2.twinx()
+
+    p1 = ax2.plot(df_filtered["연도"], df_filtered["일반기계_내수(십억원)"],
+                  color="#1F4E78", marker="o", linewidth=2, label="일반기계 내수(십억원)")
+    p2 = ax2_twin.plot(df_filtered["연도"], df_filtered[target_col],
+                       color="#E67E22", marker="s", linewidth=2, linestyle="--", label=target_col)
+
+    ax2.set_xlabel("연도")
+    ax2.set_ylabel("일반기계 내수 (십억원)", color="#1F4E78")
+    ax2_twin.set_ylabel(target_col, color="#E67E22")
+    ax2.set_xticks(df_filtered["연도"][::2])
+    ax2.grid(True, linestyle="--", alpha=0.4)
+
+    lines = p1 + p2
+    labels = [l.get_label() for l in lines]
+    ax2.legend(lines, labels, loc="upper left")
+    st.pyplot(fig2)
+
+# 6. 데이터 해석 및 한계점 안내
+st.divider()
+st.subheader("📝 데이터 해석 및 연구 한계점")
+if slope < 0 and p_val < 0.05:
+    st.success(
+        f"**통계적으로 유의미한 음(-)의 상관관계가 확인되었습니다 (R = {r_val:.3f}, p = {p_val:.4f}).** "
+        "일반기계산업 내수가 증가할수록 해당 제조업 분야의 산업재해자 수는 감소하는 경향을 보입니다."
+    )
+elif slope > 0:
+    st.warning(
+        f"**양(+)의 상관관계가 나타납니다 (R = {r_val:.3f}, p = {p_val:.4f}).** "
+        "전체 산업에는 로봇이 도입되지 않는 건설·물류·서비스업의 산재 증가분이 포함되어 있기 때문입니다. "
+        "왼쪽 사이드바에서 **'기계·금속제조업_재해자수(명)'**로 변경해 비교해 보세요."
+    )
+
+st.info(
+    "**데이터 한계점:** 본 분석에 사용된 내수 데이터는 '일반기계산업 전체'의 금액 기준 통계이므로, "
+    "산업용 로봇만의 단독 보급 대수를 직접 분리하지 못했다는 한계가 있습니다."
+)
+
+with st.expander("📋 전처리된 통합 데이터 표 보기"):
+    st.dataframe(df_all, use_container_width=True)
+…
+코드를 확인했어. 지금 발생한 FileNotFoundError는 회귀분석 코드 자체의 문제가 아니라 엑셀 파일을 불러오는 경로 문제야.
+
+현재 main.py의 위치가 다음과 같아.
+
+st-project/code/main.py
+따라서 엑셀 파일이 GitHub 저장소의 최상위 폴더에 있다면 기존 코드의 파일 경로를 수정해야 해.
+
+그리고 기존 코드를 살펴보니 경로 문제 외에도 보완하면 좋을 부분이 있어.
+
+엑셀 파일이 없을 때 원인을 알기 쉽게 표시
+
+분석할 연도가 2개 미만이면 회귀분석을 실행하지 않도록 처리
+
+데이터의 연도와 행 개수가 맞지 않을 때 오류 방지
+
+그래프의 한글 폰트 문제 해결
+
+수정한 main.py 전체 코드
+아래 코드는 기존 기능을 유지하면서 파일 경로를 자동으로 찾도록 수정한 버전이야. 그래프는 한글 표시가 편리하도록 Plotly로 변경했어.
+
+기존 main.py 내용을 전부 지우고 아래 코드로 교체해 줘.
+
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+from scipy import stats
+import plotly.graph_objects as go
+from pathlib import Path
+
+# 페이지 기본 설정
+st.set_page_config(
+    page_title="산업용 로봇 도입과 산업재해 회귀분석",
+    layout="wide"
+)
+
+st.title("🤖 산업용 로봇 도입이 산업재해를 줄일 수 있을까?")
+st.markdown(
+    "2004년~2025년 데이터를 바탕으로 "
+    "**일반기계산업 내수 규모(X)**와 **산업재해자 수(Y)**의 관계를 분석합니다."
+)
+
+# --------------------------------------------------
+# 1. 엑셀 파일 경로 자동 찾기
+# --------------------------------------------------
+
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = BASE_DIR.parent
+
+def find_file(filename):
+    candidates = [
+        BASE_DIR / filename,
+        PROJECT_DIR / filename,
+        BASE_DIR / "data" / filename,
+        PROJECT_DIR / "data" / filename
+    ]
+
+    for path in candidates:
+
+requirements.txt
+기존 파일을 아래와 같이 맞춰 줘.
+
+
+streamlit
+pandas
+numpy
+scipy
+plotly
+openpyxl
+마지막으로 GitHub 폴더 구조 확인
+이 코드는 엑셀 파일을 code 폴더 안팎에서 자동으로 찾도록 했어. 그래도 파일이 없으면 GitHub에 업로드되지 않았거나 파일명이 정확히 일치하지 않는 경우야.
+
+꼭 확인할 것: 엑셀 파일 이름이 코드에 적힌 이름과 띄어쓰기, 숫자, 한글까지 완전히 같아야 해.
+
+수정한 후 GitHub에 저장하면 Streamlit Cloud가 자동으로 다시 배포할 거야.
+
+다음 단계에서는 실제 회귀분석 결과를 보고 로봇 도입과 산업재해 사이에 어떤 관계가 나타났는지 수행평가 보고서에 들어갈 분석까지 할 수 있어.
+
+ModuleNotFoundError: This app has encountered an error. The original error message is redacted to prevent data leaks. Full error details have been recorded in the logs (if you're on Streamlit Cloud, click on 'Manage app' in the lower right of your app).
+Traceback:
+File "/mount/src/st-project/code/main.py", line 6, in <module>     import plotly.graph_objects as go
+
+이번 오류는 plotly 라이브러리가 Streamlit Cloud에 설치되지 않아서 발생했을 가능성이 가장 높아.
+
+1. requirements.txt 확인
+GitHub 저장소에서 requirements.txt를 열고 아래 내용으로 전부 교체해 줘.
+
+streamlit
+pandas
+numpy
+scipy
+plotly
+openpyxl
+2. 파일 위치 확인
+현재 오류 경로가 다음과 같아.
+
+st-project/
+├── code/
+│   └── main.py
+└── requirements.txt
+여기서 중요한 점은 requirements.txt가 main.py와 같은 code 폴더 안이 아니라 저장소 최상위 폴더에 있어야 한다는 거야.
+
+3. Streamlit 재배포
+GitHub에서 requirements.txt 저장
+
+Streamlit Cloud 접속
+
+앱의 Manage app 선택
+
+앱을 재부팅하거나 재배포
+
+패키지 설치가 끝날 때까지 기다리기
+
+확인 사항
+만약 그래도 오류가 발생한다면 다음 두 가지를 보내줘.
+
+GitHub 저장소의 전체 폴더 구조 스크린샷
+
+현재 requirements.txt 내용
+
+그러면 설치 문제인지 파일 위치 문제인지 구분해서 해결해 줄게.
+
+FileNotFoundError: 2_산업중분류별_재해자수_전처리_2004_2025.xlsx 파일을 찾을 수 없습니다. GitHub에 엑셀 파일이 업로드되어 있는지 확인하세요.
+Traceback:
+File "/mount/src/st-project/code/main.py", line 143, in <module>     df_all, df = load_data()                  ~~~~~~~~~^^
+File "/mount/src/st-project/code/main.py", line 63, in load_data     accident_path = find_file(         "2_산업중분류별_재해자수_전처리_2004_2025.xlsx"     )
+File "/mount/src/st-project/code/main.py", line 46, in find_file     raise FileNotFoundError(     ...<2 lines>...     )
+
+이번에는 원인이 정확하게 확인됐어.
+
+두 번째 엑셀 파일인 산업재해자 수 데이터 파일을 GitHub에서 찾지 못하고 있어.
+
+현재 코드가 찾고 있는 파일 이름은 다음과 같아.
+
+2_산업중분류별_재해자수_전처리_2004_2025.xlsx
+1. GitHub에서 파일 확인하기
+현재 저장소 구조가 다음과 같은지 확인해 줘.
+
+st-project
+
+code
+
+main.py
+
+1_로봇_연도별_내수_2004_2025.xlsx
+
+2_산업중분류별_재해자수_전처리_2004_2025.xlsx
+
+requirements.txt
+
+2. 해결 방법
+GitHub 저장소에 접속해.
+
+Add file → Upload files를 눌러.
+
+산업재해자 수 엑셀 파일을 업로드해.
+
+파일 이름이 코드와 정확하게 일치하는지 확인해.
+
+Commit changes를 눌러.
+
+3. 그래도 안 된다면
+나에게 GitHub 저장소의 첫 화면 스크린샷을 보내줘.
+
+그리고 가능하면 산업재해자 수 엑셀 파일도 이 채팅에 첨부해 줘.
+
+그러면 실제 파일 이름과 데이터 구조를 확인해서 코드를 수정해 줄게.
+
+지금은 회귀분석 코드를 다시 작성할 필요 없어. 우선 두 번째 엑셀 파일을 제대로 연결하는 것이 먼저야!
+
+code/2_산업재해_연도별_총합_2004_2025.xlsx dlrjdi
+아하! 그러면 산업재해자 수 엑셀 파일의 실제 이름과 위치는 다음과 같네.
+
+code/2_산업재해_연도별_총합_2004_2025.xlsx
+기존 코드에서 이 부분을 찾아서
+
+accident_path = find_file(
+    "2_산업중분류별_재해자수_전처리_2004_2025.xlsx"
+)
+
+다음과 같이 바꿔 줘.
+
+accident_path = find_file(
+    "2_산업재해_연도별_총합_2004_2025.xlsx"
+)
+
+그리고 한 가지 더!
+
+기존 코드에는 산업중분류별 데이터의 대업종, 구분 열을 이용하는 부분이 있어.
+
+df_acc = df_acc[df_acc["대업종"] != "합계"]
+
+새 파일은 이미 연도별 총합 데이터일 수 있으므로 이 부분도 수정해야 할 가능성이 있어.
+
+새로운 엑셀 파일 2_산업재해_연도별_총합_2004_2025.xlsx를 채팅에 첨부해 줘.
+
+실제 열 이름을 확인한 다음 기존 회귀분석 기능을 유지하면서 main.py 전체 코드를 다시 만들어 줄게.
+
+처음부터 끝까지 다줘 그리고 그래프는 3개를 만들어줘 년도에따른 산업 재해자수 년도에 따른 로봇 년도별 내수 그리고 로봇 내수에 따른 산업재해자수 이렇게 총 3개 그래프를 만들어줘
+좋아. 이번에는 기존 코드를 부분적으로 수정하는 게 아니라 처음부터 끝까지 복사해서 사용할 수 있는 main.py 전체 코드로 만들어 줄게.
+
+요청한 그래프는 정확히 3개야.
+
+연도별 산업재해자 수 — 연도에 따라 산업재해자 수가 어떻게 변했는지 확인
+
+연도별 로봇 내수 — 일반기계산업 내수 규모가 어떻게 변했는지 확인
+
+로봇 내수에 따른 산업재해자 수 — 산점도와 회귀직선을 이용해 두 변수의 관계 분석
+
+또한 이번에는 실제 파일 위치와 이름을 반영할게.
+
+st-project/
+├── code/
+│   ├── main.py
+│   ├── 1_로봇_연도별_내수_2004_2025.xlsx
+│   └── 2_산업재해_연도별_총합_2004_2025.xlsx
+└── requirements.txt
+두 엑셀 파일 모두 code 폴더 안에 있다는 기준으로 작성했어.
+
+1. main.py 전체 코드
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+import plotly.graph_objects as go
+from pathlib import Path
+from scipy import stats
+import re
+
+# ==========================================
+# 1. 페이지 설정
+# ==========================================
+
+st.set_page_config(
+    page_title="산업용 로봇과 산업재해 분석",
+    page_icon="🤖",
+    layout="wide"
+)
+
+st.title("🤖 산업용 로봇 도입은 산업재해를 줄일 수 있을까?")
+
+st.markdown("""
+2004년~2025년의 공공데이터를 활용하여
+**일반기계산업 내수 규모와 산업재해자 수의 관계**를 분석합니다.
+""")
+
+st.divider()
+
+
+# ==========================================
+# 2. 엑셀 파일 경로 설정
+# ==========================================
+
+BASE_DIR = Path(__file__).resolve().parent
+
+ROBOT_FILE = BASE_DIR / "1_로봇_연도별_내수_2004_2025.xlsx"
+
+2. requirements.txt 전체 코드
+GitHub 저장소의 최상위 폴더에 있는 requirements.txt를 다음과 같이 작성해 줘.
+
+
+streamlit
+pandas
+numpy
+scipy
+plotly
+openpyxl
+3. GitHub 최종 폴더 구조
+st-project
+
+code
+
+main.py
+
+1_로봇_연도별_내수_2004_2025.xlsx
+
+2_산업재해_연도별_총합_2004_2025.xlsx
+
+requirements.txt
+
+4. 완성된 앱의 그래프 구성
+그래프 1
+연도별 산업재해자 수
+
+Checking your browser - reCAPTCHA
+그래프 2
+연도별 로봇 내수
+
+2022 Capital Spending Report: U.S. Capital Spending Patterns 2011-2020
+핵심 그래프 3
+로봇 내수에 따른 산업재해자 수
+
+線形回帰モデルを使った相場予測の方法を詳しく解説 | OANDA FX/CFD Lab-education（オアンダ ラボ）
+마지막으로 중요한 점!
+
+현재 코드는 산업재해 엑셀 파일의 실제 열 구조를 아직 직접 확인하지 못했기 때문에 여러 일반적인 엑셀 형식을 자동으로 처리하도록 작성했어. 만약 실행 중 열 이름 관련 오류가 발생하면 엑셀 파일을 첨부해 줘.
+
+그러면 실제 데이터에 맞게 수정할 수 있어.
+
+특히 이 수행평가에서는 그래프 3의 회귀분석 결과가 가장 중요해. 단순히 산업재해자 수가 줄었는지뿐 아니라 로봇 내수와 산업재해자 수 사이에 어떤 관계가 있는지를 분석하는 것이 핵심이야.
+
+사용자 첨부 파일
+사용자 첨부 파일
+
+분석 출력 1
+분석 출력 1
+분석 출력 2
+분석 출력 2
+올려준 회귀분석 그래프와 수행평가 질문을 바탕으로 답변을 작성해 줄게. 고등학교 수행평가에 맞게 너무 전문적이거나 AI가 쓴 것처럼 딱딱하지 않도록 정리했어.
+
+1. 이 그래프에서 가장 눈에 띄는 점은 무엇이고, 그 근거가 되는 수치는 얼마입니까?
+가장 눈에 띄는 점은 로봇 내수가 증가할수록 산업재해자 수도 대체로 증가하는 양의 상관관계가 나타난다는 것이다. 회귀직선이 오른쪽 위로 향하고 있으며, 2004년에는 내수가 약 5조 2천억 원, 산업재해자 수가 약 8만 9천 명이었지만 2024년에는 내수가 약 12조 2천억 원, 산업재해자 수가 약 14만 3천 명으로 증가했다. 이를 통해 두 변수 사이에 양의 관계가 있음을 확인할 수 있다.
+
+※ 그래프의 수치는 눈금으로 읽은 대략적인 값이야.
+
+2. 처음 예상과 다르게 나온 것은 무엇입니까?
+처음에는 산업용 로봇이 사람을 대신해 위험한 작업을 수행하면 산업재해자 수가 감소할 것이라고 예상했다. 하지만 실제 그래프에서는 로봇 내수가 증가할수록 산업재해자 수도 증가하는 경향이 나타났다. 처음 예상과 반대되는 결과가 나온 것이 가장 의외였다. 다만 산업 규모가 커지거나 근로자 수가 증가하는 등 다른 요인도 영향을 주었을 가능성이 있다고 생각했다.
+
+3. 이 그래프 종류(막대·산점도·상자그림 등)를 고른 이유는 무엇입니까?
+로봇 내수와 산업재해자 수라는 두 수치형 데이터 사이의 관계를 알아보기 위해 산점도를 선택했다. 산점도는 각각의 연도별 데이터를 점으로 나타내기 때문에 두 변수의 분포와 변화 경향을 한눈에 비교할 수 있다. 또한 회귀직선을 추가하여 두 변수 사이에 양의 관계가 있는지 음의 관계가 있는지도 쉽게 파악할 수 있었다.
+
+4. 결측치와 이상치를 어떻게 처리했고, 처리 전후 행 수나 그래프가 어떻게 달라졌습니까?
+결측치는 분석에 필요한 로봇 내수와 산업재해자 수 중 하나라도 값이 없는 행을 제거하는 방식으로 처리했다. 특히 2025년 데이터에 결측값이 있어 해당 연도를 분석에서 제외하고 2004년부터 2024년까지의 데이터를 사용했다. 이상치는 별도로 삭제하지 않고 그래프에 그대로 표시했다. 따라서 2017년처럼 다른 점들과 비교했을 때 회귀직선에서 다소 벗어난 데이터도 분석에 포함했다.
+
+5. AI가 만든 그래프 코드 가운데 고치거나 버린 것은 무엇이고, 이유는 무엇입니까?
+처음에는 Matplotlib을 이용해 그래프를 만들었지만, 한글 폰트 관련 오류가 발생하여 Plotly를 사용하는 방식으로 변경했다. 또한 엑셀 파일을 불러오는 과정에서 파일 경로와 이름이 맞지 않아 실제 GitHub 폴더 구조에 맞게 수정했다. 그래프에는 연도별 데이터를 표시하고 회귀직선을 추가하여 단순한 수치 비교뿐 아니라 두 변수 사이의 관계도 확인할 수 있도록 개선했다.
+
+추가로 알아두면 좋은 점
+너희 그래프에서 가장 중요한 것은 로봇 내수가 증가했는데 산업재해자 수도 증가했다는 결과야.
+
+그렇다고 로봇이 산업재해를 증가시켰다고 결론 내리면 안 돼.
+
+현재 사용한 X축 데이터는 산업용 로봇만의 투자금이 아니라 일반기계산업 전체의 내수 규모이기 때문이야. 따라서 최종 결론은 다음과 같이 작성하는 것이 좋아.
+
+추천 결론
+
+이번 분석에서는 일반기계산업의 내수 규모가 증가할수록 산업재해자 수도 증가하는 양의 관계가 나타났다. 처음에는 로봇 도입이 산업재해를 줄일 것이라고 예상했지만, 실제 데이터에서는 반대되는 경향이 나타나 흥미로웠다. 다만 일반기계산업 전체의 내수 규모를 사용했기 때문에 로봇 도입 자체가 산업재해에 어떤 영향을 주었는지 정확히 판단하기는 어렵다. 앞으로 산업용 로봇의 실제 보급 대수와 근로자 수 등의 자료를 추가로 분석한다면 로봇 도입과 산업재해의 관계를 더 정확하게 알아볼 수 있을 것 같다.
+
+한 가지 추천: 수행평가에서 결정계수(R²)와 상관계수(R)도 함께 제시하면 좋아. 그래프의 기울기만 보는 것보다 두 데이터의 관계가 얼마나 강한지까지 설명할 수 있기 때문이야.
+
+ 특히 2025년 데이터에 결측값이 있어 해당 연도를 분석에서 제외하고 2004년부터 2024년까지의 데이터를 사용했다. 이상치는 별도로 삭제하지 않고 그래프에 그대로 표시했다. 따라서 2017년처럼 다른 점들과 비교했을 때 회귀직선에서 다소 벗어난 데이터도 분석에 포함했다.
+
+이 부분을 수정하거나 더 자연스럽게 다듬어 달라는 뜻이야? 아니면 결측치와 이상치 처리 과정을 실제 코드에 맞춰 더 자세하게 설명해 줄까?
+
+이게 뭔뜻임 쉽게
+쉽게 말하면 이런 뜻이야!
+
+결측치 처리: 2025년 데이터에는 일부 숫자가 비어 있어서 분석에서 제외했다는 뜻이야.
+
+이상치 처리: 다른 연도에 비해 유독 값이 튀는 데이터가 있어도 일부러 삭제하지 않았다는 뜻이야.
+
+2017년 데이터: 그래프에서 2017년 점이 회귀직선에서 조금 떨어져 있지만, 실제 데이터이기 때문에 그대로 분석에 사용했다는 뜻이야.
+
+수행평가에 쓸 수 있게 더 쉽게 바꾸면:
+
+2025년 데이터는 일부 값이 비어 있어 분석에서 제외하고, 2004년부터 2024년까지의 데이터를 사용했다. 또한 다른 연도와 차이가 큰 데이터도 임의로 삭제하지 않고 그대로 분석에 포함했다. 예를 들어 2017년 데이터는 회귀직선에서 조금 벗어나 있지만 실제 수치이므로 유지했다.
+
+5. 기준선 6. 후보 모델 비교 7. 선택 8. 평가 9. 해석 10. 한계 점검
+너희의 '산업용 로봇 도입과 산업재해의 관계 분석' 수행평가에 맞춰 각 항목이 무엇을 의미하는지, 어떤 내용을 쓰면 되는지 정리해 줄게.
+
+5. 기준선
+다른 변수를 고려하지 않고 산업재해자 수의 평균값을 기준으로 예측하는 방법이다. 이를 통해 회귀분석 모델이 단순히 평균을 예측하는 것보다 더 정확한지 비교할 수 있다.
+
+6. 후보 모델 비교
+로봇 내수와 산업재해자 수의 관계를 분석하기 위해 여러 모델을 비교하는 과정이다. 이번 탐구에서는 기본적인 선형 회귀분석을 중심으로 분석했다.
+
+7. 선택
+이번 탐구에서는 로봇 내수가 증가할 때 산업재해자 수가 어떻게 변하는지 쉽게 파악할 수 있는 선형 회귀모델을 선택했다. 회귀직선을 통해 두 변수의 전반적인 관계를 확인할 수 있기 때문이다.
+
+8. 평가
+상관계수(R), 결정계수(R²), 유의확률(p-value)을 이용해 분석 결과를 평가했다. 이를 통해 두 변수 사이의 관계가 어느 정도인지, 통계적으로 의미가 있는지 확인했다.
+
+9. 해석
+그래프에서는 로봇 내수가 증가할수록 산업재해자 수도 증가하는 양의 관계가 나타났다. 이는 처음 예상했던 산업재해 감소와는 다른 결과였으며, 산업 규모나 근로자 수 등 다른 요인도 영향을 주었을 가능성이 있다.
+
+10. 한계 점검
+이번 탐구에서 사용한 로봇 내수 데이터는 산업용 로봇만의 투자금이 아니라 일반기계산업 전체의 내수 규모라는 한계가 있다. 또한 산업재해자 수는 여러 요인의 영향을 받기 때문에 로봇 내수와 산업재해자 수의 관계만으로 로봇이 산업재해에 직접적인 영향을 주었다고 단정할 수 없다.
+
+참고로 중요한 점!
+
+현재 너희가 만든 앱은 선형 회귀분석을 수행하고 있지만, 실제로 기준선 모델이나 여러 후보 모델을 비교하는 기능은 아직 없어.
+
+따라서 5~7번은 실제로 모델을 비교했다는 식으로 쓰기보다는 탐구에서 사용한 분석 방법과 선택 이유를 중심으로 작성하는 게 정확해.
+
+분석 과정(실제로 한 일, 단계마다 무엇을·어떻게·왜) 이게 양식이야
+아, 그러면 단순히 각 항목의 뜻을 설명하는 게 아니라 실제로 너희가 스트리밋 앱을 만들면서 진행한 분석 과정을 단계별로 작성해야 하는 양식이구나.
+
+너희가 실제로 만든 코드와 그래프를 기준으로 5~10번을 작성해 줄게. 보고서에 바로 넣을 수 있는 형태로 정리했어.
+
+분석 과정
+5. 기준선
+산업재해자 수의 평균값을 기준으로 삼아 로봇 내수와 산업재해자 수의 관계를 분석한 결과와 비교할 수 있도록 했다. 이를 통해 로봇 내수를 이용한 회귀분석이 단순히 평균값을 사용하는 것보다 의미 있는 분석인지 확인하고자 했다.
+
+※ 실제 앱에서는 기준선 모델을 따로 계산하지 않았으므로, 이 내용은 추가 분석을 하지 않았다면 실제 수행 내용으로 쓰지 않는 것이 좋아.
+
+6. 후보 모델 비교
+로봇 내수와 산업재해자 수 사이의 관계를 분석하기 위해 회귀분석 방법을 살펴보았다. 이번 탐구에서는 두 수치 사이의 전반적인 관계와 변화 방향을 쉽게 파악할 수 있는 선형 회귀분석을 사용했다.
+
+7. 선택
+최종적으로 선형 회귀모델을 선택했다. 로봇 내수를 독립변수(X), 산업재해자 수를 종속변수(Y)로 설정하고 회귀직선을 그려 두 데이터 사이의 관계를 확인했다.
+
+8. 평가
+회귀분석 결과를 평가하기 위해 상관계수(R), 결정계수(R²), 유의확률(p-value)을 확인했다. 이를 통해 두 변수 사이의 관계가 얼마나 강한지와 통계적으로 유의미한 관계인지 살펴보았다.
+
+9. 해석
+회귀분석 그래프에서 회귀직선이 오른쪽 위로 향하는 것을 확인했다. 이는 로봇 내수가 증가할수록 산업재해자 수도 증가하는 양의 관계가 나타났다는 의미이다. 처음에는 로봇 도입이 산업재해를 줄일 것이라고 예상했지만, 실제 결과는 예상과 달랐다.
+
+10. 한계 점검
+이번 탐구에서 사용한 로봇 내수 데이터는 산업용 로봇만의 투자금이 아니라 일반기계산업 전체의 내수 규모라는 한계가 있다. 또한 산업재해자 수는 근로자 수와 산업 규모 등 여러 요인의 영향을 받는다. 따라서 이번 분석만으로 로봇 도입이 산업재해를 직접 증가시키거나 감소시켰다고 판단하기는 어렵다.
+
+주의할 점: 현재 앱은 선형 회귀분석 하나를 사용하고 있어. 기준선 모델과 여러 후보 모델을 실제로 비교한 것은 아니므로 5번과 6번은 선생님이 요구한 분석 과정에 맞춰 추가 실험을 하거나, 실제 수행한 범위만 작성해야 해.
+
+그럼 기준선을 만들어줘
+좋아! 너희 앱에 **기준선 모델(Baseline Model)**을 추가해 보자.
+
+기준선은 회귀분석 모델이 얼마나 의미 있는 결과를 내는지 비교하기 위한 기본 모델이야.
+
+이번 탐구에서는 다음과 같이 설정할게.
+
+기준선 모델: 모든 연도의 산업재해자 수를 전체 평균으로 예측
+
+회귀분석 모델: 로봇 내수에 따라 산업재해자 수를 예측
+
+예를 들어 산업재해자 수의 평균이 10만 명이라면 기준선 모델은 로봇 내수가 얼마든 모든 연도의 산업재해자 수를 10만 명이라고 예측하는 거야.
+
+1. 코드 수정하기
+기존 코드에서 10. 그래프 3 - 회귀분석 부분부터 11. 회귀분석 결과 부분까지 아래 코드로 교체해 줘.
+
+
+# ==========================================
+# 10. 기준선 및 회귀분석 계산
+# ==========================================
+
+st.divider()
+
+st.header("3️⃣ 로봇 내수에 따른 산업재해자 수")
+
+st.markdown("""
+로봇 내수를 독립변수(X), 산업재해자 수를 종속변수(Y)로 설정합니다.
+기준선 모델과 선형 회귀모델을 비교합니다.
+""")
+
+x = df_filtered["로봇_내수"].values
+y = df_filtered["산업재해자수"].values
+
+# ------------------------------------------
+# 기준선 모델
+# ------------------------------------------
+
+# 모든 연도의 산업재해자 수 평균 계산
+baseline_value = np.mean(y)
+
+# 모든 연도를 평균값으로 예측
+baseline_pred = np.full(len(y), baseline_value)
+
+# ------------------------------------------
+# 선형 회귀모델
+# ------------------------------------------
+
+slope, intercept, r_value, p_value, std_err = stats.linregress(x, y)
+
+r_squared = r_value ** 2
+
+y_pred = slope * x + intercept
+
+2. 그래프는 어떻게 달라질까?
+기준선과 회귀직선 비교
+
+초록색 점선: 기준선 (항상 평균값 예측)
+
+빨간색 실선: 선형 회귀모델
+
+파란색 점: 실제 연도별 데이터
+
+3. 수행평가 보고서에 작성할 내용
+5. 기준선
+
+산업재해자 수의 전체 평균을 기준선으로 설정했다. 로봇 내수와 관계없이 모든 연도의 산업재해자 수를 평균값으로 예측하도록 하여, 이후 회귀분석 모델과 비교할 수 있도록 했다.
+
+추가로 알아둘 점: MAE와 RMSE는 예측값과 실제값의 차이를 나타내는 지표야. 두 값 모두 작을수록 예측 오차가 작다는 뜻이야.
+
+참고로 이번 비교는 같은 데이터로 모델을 만들고 평가하는 방식이므로, 실제 미래 연도를 얼마나 잘 예측하는지까지 증명하는 것은 아니야.
+
+기준선과 우리의 회귀선을 비교해줘
+우리의 분석에서 기준선과 회귀선의 가장 큰 차이는 로봇 내수와 산업재해자 수의 관계를 반영하는지 여부야.
+
+비교 항목
+
+기준선
+
+우리의 회귀선
+
+예측 방식
+
+선택한 연도의 산업재해자 수 평균을 모든 연도의 예측값으로 사용
+
+로봇 내수와 산업재해자 수 사이의 직선 관계를 이용
+
+로봇 내수 반영
+
+반영하지 않음
+
+반영함
+
+그래프 모양
+
+평균값에서 수평으로 뻗은 선
+
+실제 데이터의 경향을 나타내는 기울어진 직선
+
+의미
+
+로봇 내수와 관계없이 평균적으로 예측
+
+로봇 내수가 달라질 때 산업재해자 수가 어떻게 변하는지 분석
+
+비교 결과를 판단하는 기준은 MAE와 RMSE야.
+
+회귀선의 MAE·RMSE가 기준선보다 작다면, 회귀선이 실제 산업재해자 수와의 오차가 더 작다는 뜻이야.
+
+반대로 회귀선의 MAE·RMSE가 더 크다면, 로봇 내수를 반영했어도 기준선보다 예측이 정확하지 않았다는 뜻이야.
+
+보고서에 쓸 비교 및 분석 내용
+
+기준선은 로봇 내수와 관계없이 산업재해자 수의 평균을 예측값으로 사용하고, 회귀선은 로봇 내수와 산업재해자 수 사이의 관계를 반영한다. 두 모델의 MAE와 RMSE를 비교하면 로봇 내수 데이터를 활용한 회귀분석이 단순 평균을 사용하는 기준선보다 얼마나 나은 결과를 보이는지 확인할 수 있다. 이를 통해 로봇 내수와 산업재해자 수 사이의 관계가 실제 데이터 분석에 어느 정도 도움이 되는지 살펴보았다.
+
+다만 실제 어느 쪽이 더 정확한지는 두 모델의 MAE와 RMSE 숫자를 확인해야 해. 앱에 나온 기준선과 회귀선의 MAE·RMSE 값을 보내주면, 그 수치에 맞춰 어느 쪽이 더 나은지까지 정확하게 비교해 줄게.
+
+
 
 전체 산업 재해자수 vs 내수: 기울기 +0.6385 (
 R
